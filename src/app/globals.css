@@ -1,0 +1,376 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/*  Solvarch design tokens                                             */
+/*  Dark-first. Accent: electric blue (#3b82f6) on near-black.         */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --radius: 0.7rem;
+
+  /* Light theme (secondary; app defaults to .dark) */
+  --background: #ffffff;
+  --foreground: #0a0a0f;
+  --card: #ffffff;
+  --card-foreground: #0a0a0f;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0f;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #eff4ff;
+  --accent-foreground: #1d4ed8;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #16a34a;
+  --warning: #d97706;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #3b82f6;
+  /* Code/terminal surfaces (pre blocks, diff panes, editor gutter). */
+  --code: #f6f7f9;
+
+  --chart-1: #3b82f6;
+  --chart-2: #8b5cf6;
+  --chart-3: #06b6d4;
+  --chart-4: #22c55e;
+  --chart-5: #f59e0b;
+
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0f;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eff4ff;
+  --sidebar-accent-foreground: #1d4ed8;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #3b82f6;
+}
+
+.dark {
+  /* Near-black, subtly blue-tinted surfaces */
+  --background: #08080c;
+  --foreground: #e7e7ea;
+  --card: #0f0f15;
+  --card-foreground: #e7e7ea;
+  --popover: #0f0f15;
+  --popover-foreground: #e7e7ea;
+
+  /* Electric blue accent */
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+
+  --secondary: #16161d;
+  --secondary-foreground: #e7e7ea;
+  --muted: #16161d;
+  --muted-foreground: #8a8a97;
+  --accent: #1a1a23;
+  --accent-foreground: #f2f2f5;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --border: #20202a;
+  --input: #24242e;
+  --ring: #3b82f6;
+  --code: #0b0b11;
+
+  --chart-1: #3b82f6;
+  --chart-2: #8b5cf6;
+  --chart-3: #22d3ee;
+  --chart-4: #34d399;
+  --chart-5: #fbbf24;
+
+  --sidebar: #0a0a10;
+  --sidebar-foreground: #cfcfd6;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #16161d;
+  --sidebar-accent-foreground: #e7e7ea;
+  --sidebar-border: #1c1c25;
+  --sidebar-ring: #3b82f6;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-code: var(--code);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  /* Accent gradient text for hero headings */
+  .text-gradient {
+    background: linear-gradient(180deg, #0a0a0f 0%, #1e40af 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .dark .text-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #a9c4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-brand {
+    background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 50%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Subtle glow behind primary CTAs */
+  .glow-primary {
+    box-shadow:
+      0 0 0 1px rgba(59, 130, 246, 0.25),
+      0 8px 30px -8px rgba(59, 130, 246, 0.55);
+  }
+  .glow-soft {
+    box-shadow: 0 8px 40px -12px rgba(59, 130, 246, 0.35);
+  }
+  /* Radial grid/glow background for hero + auth pages */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(10, 10, 15, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 10, 15, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  }
+  .bg-radial-glow {
+    background:
+      radial-gradient(600px circle at 50% 0%, rgba(59, 130, 246, 0.12), transparent 70%);
+  }
+  /* Thin, techy scrollbars */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
+  }
+
+  /* Slow-drifting aurora blobs (hero + CTA backdrops) */
+  .animate-aurora-a {
+    animation: aurora-a 16s ease-in-out infinite;
+  }
+  .animate-aurora-b {
+    animation: aurora-b 20s ease-in-out infinite;
+  }
+
+  /* Infinite topic marquee; pause on hover of the wrapper */
+  .animate-marquee {
+    animation: marquee-x 40s linear infinite;
+  }
+  /* Second row drifts the opposite way for depth. */
+  .animate-marquee-reverse {
+    animation: marquee-x 44s linear infinite reverse;
+  }
+  .marquee-paused:hover .animate-marquee,
+  .marquee-paused:hover .animate-marquee-reverse {
+    animation-play-state: paused;
+  }
+
+  /* Rotating conic highlight traced along a card's border */
+  .border-beam {
+    position: relative;
+  }
+  .border-beam::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--beam-angle),
+      transparent 0deg,
+      transparent 295deg,
+      rgba(59, 130, 246, 0.9) 330deg,
+      rgba(34, 211, 238, 0.9) 348deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: beam-spin 6s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Cursor-following radial highlight; --mx/--my set by GlowCard */
+  .glow-card {
+    position: relative;
+  }
+  .glow-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(59, 130, 246, 0.12),
+      transparent 65%
+    );
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .glow-card:hover::after {
+    opacity: 1;
+  }
+
+  .animate-float {
+    animation: float-y 6s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: float-y 7s ease-in-out 1.4s infinite;
+  }
+
+  .animate-caret {
+    animation: caret-blink 1.1s steps(1) infinite;
+  }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes aurora-a {
+  0%,
+  100% {
+    transform: translate(-8%, -6%) scale(1);
+  }
+  50% {
+    transform: translate(10%, 12%) scale(1.15);
+  }
+}
+
+@keyframes aurora-b {
+  0%,
+  100% {
+    transform: translate(10%, 8%) scale(1.1);
+  }
+  50% {
+    transform: translate(-10%, -10%) scale(0.95);
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-float,
+  .animate-float-delayed,
+  .border-beam::before {
+    animation: none;
+  }
+}
